@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../../../node_modules/flowbite";
+@layer components {
+    .nav_text {
+        @apply block py-2 px-3 text-neutral-400 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-neutral-600 md:p-0 md:dark:hover:bg-transparent;
+    }
+    .h1-brand {
+        @apply font-bold text-4xl mb-5 text-brand-light;
+    }
+    .h1-emerald {
+        @apply font-bold text-4xl mb-5 text-emerald-600;
+    }
+    .h1-gray {
+        @apply font-bold text-4xl mb-5 text-gray-600;
+    }
+
+    .link_emerald {
+        @apply bg-emerald-500 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded;
+    }
+    .link_neutral {
+        @apply bg-neutral-500 hover:bg-neutral-700 text-white font-bold py-2 px-4 rounded;
+    }
+    .link_red {
+        @apply bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded;
+    }
+    .link_yellow {
+        @apply bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded;
+    }
+    .link_brand {
+        @apply bg-brand-light hover:bg-brand text-white font-bold py-2 px-4 rounded;
+    }
+}

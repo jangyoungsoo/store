@@ -1,0 +1,21 @@
+<%= form_with model: product do |form| %>
+  <% if form.object.errors.any? %>
+    <p class="error"><%= form.object.erros.full_messages.first %></p>
+  <% end %>
+  <%= form.label :name, class: "block text-bold font-medium text-gray-700" %>
+  <%= form.text_field :name, class: "block w-60 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+  <div class="mt-5">
+    <%= form.label :description, style: "display: block", class: "block text-bold font-medium text-gray-700" %>
+    <%= form.rich_textarea :description, class: "block rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+  </div>
+  <div class="mt-5">
+    <%= form.label :featured_image, style: "display: block", class: "block text-bold font-medium text-gray-700" %>
+    <%= form.file_field :featured_image, accept: "image/*", class: "block rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+  </div>
+  <div class="mt-5">
+    <%= form.label :inventory_count,style: "display: block", class: "block text-bold font-medium text-gray-700" %>
+    <%= form.number_field :inventory_count, class: "block w-20 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+  </div>
+  <div class="flex mt-5 mb-5 items-center">
+    <%= form.submit class:'link_brand mr-5' %>
+<% end %>

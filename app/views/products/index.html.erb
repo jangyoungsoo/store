@@ -1,0 +1,9 @@
+<h1 class="h1-emerald">Products</h1>
+<div class="ml-5 mb-5">
+<% @products.each do |product| %>
+    <div class="text-neutral-500">
+        <%= link_to product.name, product_path(product.id) %>
+    </div>
+<% end %>
+</div>
+<%= link_to 'New product', new_product_path,if: authenticated?, class: "link_brand" %>

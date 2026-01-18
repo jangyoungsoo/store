@@ -1,0 +1,17 @@
+<%= image_tag @product.featured_image, size:"300x200" if @product.featured_image.attached? %>
+<% cache @product do %>
+  <h1 class="h1-gray"><%= @product.name %></h1>
+  <div class="mt-5 text-neutral-500">
+    <%= @product.description %>
+  </div>
+<% end %>
+<div class="mt-5 text-neutral-500">
+  <%= render "inventory", product: @product %>
+</div>
+<div class="flex mt-5 mb-5 items-center">
+    <%= link_to 'Back', products_path, class: "link_neutral mr-5" %>
+    <% if authenticated? %>
+      <%= link_to 'Edit', edit_product_path(@product), class: "link_yellow mr-5" %>
+      <%= button_to 'Delete', @product, method: :delete, data: {turbo_confirm: "Are you sure?"}, class: "link_red" %>
+    <% end %>
+</div>
